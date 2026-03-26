@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+reports/findings_latest.json
+reports/findings_vuln.json
+reports/findings_fixed.json
+reports/retest_comparison.json
+reports/assessment_report.html
+*.db
