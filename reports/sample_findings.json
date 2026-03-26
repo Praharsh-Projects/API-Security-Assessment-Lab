@@ -1,0 +1,58 @@
+{
+  "target": "http://localhost:8100",
+  "timestamp_utc": "2026-03-26T11:20:00+00:00",
+  "endpoint_count": 9,
+  "finding_count": 5,
+  "findings": [
+    {
+      "id": "ASL-001",
+      "title": "Insecure Direct Object Reference (IDOR)",
+      "severity": "High",
+      "cvss": 8.2,
+      "category": "Broken Access Control",
+      "endpoint": "GET /accounts/{account_id}",
+      "evidence": "User alice accessed account id=2 owned by another user.",
+      "remediation": "Enforce account ownership checks and role-based authorization."
+    },
+    {
+      "id": "ASL-002",
+      "title": "Improper access control on admin endpoint",
+      "severity": "Critical",
+      "cvss": 9.1,
+      "category": "Broken Access Control",
+      "endpoint": "GET /admin",
+      "evidence": "Non-admin account accessed /admin successfully.",
+      "remediation": "Restrict endpoint to admin role with explicit authorization policy."
+    },
+    {
+      "id": "ASL-003",
+      "title": "Sensitive data exposure",
+      "severity": "High",
+      "cvss": 7.4,
+      "category": "Cryptographic Failures",
+      "endpoint": "GET /users",
+      "evidence": "API response includes password_hash/SSN fields.",
+      "remediation": "Return least-privilege user view and remove sensitive fields."
+    },
+    {
+      "id": "ASL-004",
+      "title": "Input validation weakness in transaction creation",
+      "severity": "Medium",
+      "cvss": 6.9,
+      "category": "Injection / Input Validation",
+      "endpoint": "POST /transactions",
+      "evidence": "Negative transaction amount accepted and processed.",
+      "remediation": "Validate amount boundaries and remove unsafe expression handling."
+    },
+    {
+      "id": "ASL-005",
+      "title": "Rate limiting gap",
+      "severity": "Medium",
+      "cvss": 5.3,
+      "category": "API Security Misconfiguration",
+      "endpoint": "POST /transactions",
+      "evidence": "Repeated requests were accepted without throttling.",
+      "remediation": "Apply per-user and per-endpoint rate limiting with burst controls."
+    }
+  ]
+}

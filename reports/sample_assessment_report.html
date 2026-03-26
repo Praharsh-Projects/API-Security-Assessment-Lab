@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sample API Security Assessment Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #f4f4f4; }
+  </style>
+</head>
+<body>
+  <h1>Sample API Security Assessment Report</h1>
+  <p><strong>Target:</strong> http://localhost:8100</p>
+  <p><strong>Total findings:</strong> 5</p>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Title</th><th>Severity</th><th>CVSS</th><th>Endpoint</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>ASL-001</td><td>IDOR</td><td>High</td><td>8.2</td><td>GET /accounts/{account_id}</td></tr>
+      <tr><td>ASL-002</td><td>Admin Access Control</td><td>Critical</td><td>9.1</td><td>GET /admin</td></tr>
+      <tr><td>ASL-003</td><td>Sensitive Data Exposure</td><td>High</td><td>7.4</td><td>GET /users</td></tr>
+      <tr><td>ASL-004</td><td>Input Validation Weakness</td><td>Medium</td><td>6.9</td><td>POST /transactions</td></tr>
+      <tr><td>ASL-005</td><td>Rate Limiting Gap</td><td>Medium</td><td>5.3</td><td>POST /transactions</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
